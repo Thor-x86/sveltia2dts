@@ -153,7 +153,7 @@ export default defineConfig({
 
 ### Programmatically
 
-`sveltia2cms` already exposed its internal functionality. For NodeJS program, you can use it
+`sveltia2dts` already exposed its internal functionality. For NodeJS program, you can use it
 programmatically by installing `yaml` and `sveltia2dts` package:
 
 ```bash
