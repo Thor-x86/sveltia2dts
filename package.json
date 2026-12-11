@@ -5,6 +5,10 @@
 	"description": "Tool for converting Sveltia CMS configuration file (config.yml) to Typescript declaration file (*.d.ts)",
 	"author": "Athaariq Ardhiansyah <foss@athaariq.my.id>",
 	"license": "MIT",
+	"repository": {
+		"url": "https://github.com/Thor-x86/sveltia2dts",
+		"type": "git"
+	},
 	"type": "module",
 	"main": "./dist/index.cjs",
 	"module": "./dist/index.js",
