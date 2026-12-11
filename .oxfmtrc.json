@@ -1,0 +1,33 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"tabWidth": 4,
+	"singleQuote": true,
+	"trailingComma": "none",
+	"printWidth": 100,
+	"sortPackageJson": false,
+	"overrides": [
+		{
+			"files": ["*.yml", "*.yaml", "*.md"],
+			"options": {
+				"useTabs": false,
+				"tabWidth": 2
+			}
+		}
+	],
+	"ignorePatterns": [
+		"**/coverage",
+		"**/dist",
+		"**/node_modules",
+		"package-lock.json",
+		"pnpm-lock.yaml",
+		"yarn.lock",
+		"bun.lock",
+		"bun.lockb",
+		"*.txt",
+		"*.min.js",
+		"*.min.cjs",
+		"*.min.mjs",
+		"LICENSE"
+	]
+}

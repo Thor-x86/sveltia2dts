@@ -1,0 +1,46 @@
+{
+	"name": "sveltia2dts",
+	"private": false,
+	"version": "0.3.18",
+	"description": "Tool for converting Sveltia CMS configuration file (config.yml) to Typescript declaration file (*.d.ts)",
+	"author": "Athaariq Ardhiansyah <foss@athaariq.my.id>",
+	"license": "MIT",
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/types/index.d.ts",
+	"bin": "./dist/main.cjs",
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"dev": "vitest dev",
+		"build": "vite build",
+		"lint": "oxlint",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage"
+	},
+	"dependencies": {
+		"ts-morph": "^28.0.0",
+		"yaml": "^2.9.1"
+	},
+	"devDependencies": {
+		"@microsoft/api-extractor": "^7.61.0",
+		"@sveltia/cms": "^5.7.0",
+		"@types/node": "^26.6.11",
+		"@vitest/coverage-v8": "^5.1.2",
+		"node-gyp": "^13.2.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2",
+		"vite-plugin-dts": "^5.1.2",
+		"vitest": "^5.1.2"
+	}
+}

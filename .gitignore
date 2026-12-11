@@ -1,0 +1,20 @@
+node_modules
+/dist
+.vitest
+coverage
+sveltia2dts-*.tgz
+
+# OS
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.testp: st
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
