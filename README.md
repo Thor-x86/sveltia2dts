@@ -1,7 +1,7 @@
 # sveltia2dts
 
 [![CI](https://github.com/Thor-x86/sveltia2dts/actions/workflows/ci.yml/badge.svg)](https://github.com/Thor-x86/sveltia2dts/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/github/Thor-x86/sveltia2dts/graph/badge.svg?token=X3JrRVdfvu)](https://codecov.io/github/Thor-x86/sveltia2dts)
+[![codecov](https://codecov.io/github/Thor-x86/sveltia2dts/branch/dev/graph/badge.svg?token=X3JrRVdfvu)](https://codecov.io/github/Thor-x86/sveltia2dts)
 [![npm](https://img.shields.io/npm/v/sveltia2dts)](https://www.npmjs.com/package/sveltia2dts)
 
 Tool for converting Sveltia CMS configuration (`config.yml`) to Typescript declaration file
