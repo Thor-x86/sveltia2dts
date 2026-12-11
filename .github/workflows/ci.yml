@@ -1,5 +1,8 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: ['**']
@@ -53,7 +56,6 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/v1'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       id-token: write # for pnpm provenance
     steps:
       - uses: actions/checkout@v7
@@ -64,6 +66,7 @@ jobs:
         with:
           node-version: 26
           registry-url: https://registry.pnpmjs.org
+          package-manager-cache: false # cache poisoning vulnerability mitigation
           cache: 'pnpm'
       - run: pnpm ci
       - run: pnpm run build
@@ -81,5 +84,3 @@ jobs:
       - name: Publish
         if: steps.check.outputs.exists != 'true'
         run: pnpm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
