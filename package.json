@@ -1,7 +1,7 @@
 {
 	"name": "sveltia2dts",
 	"private": false,
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Tool for converting Sveltia CMS configuration file (config.yml) to Typescript declaration file (*.d.ts)",
 	"author": "Athaariq Ardhiansyah <foss@athaariq.my.id>",
 	"license": "MIT",
