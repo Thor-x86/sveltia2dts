@@ -36,8 +36,8 @@
 	},
 	"devDependencies": {
 		"@microsoft/api-extractor": "^7.61.0",
-		"@sveltia/cms": "^5.7.0",
-		"@types/node": "^26.6.11",
+		"@sveltia/cms": "^5.7.3",
+		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
 		"node-gyp": "^13.2.0",
 		"oxfmt": "^0.82.0",
@@ -46,5 +46,8 @@
 		"vite": "^8.4.2",
 		"vite-plugin-dts": "^5.1.2",
 		"vitest": "^5.1.2"
+	},
+	"overrides": {
+		"css-what": "^8.1.0"
 	}
 }
