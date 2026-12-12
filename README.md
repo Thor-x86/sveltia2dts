@@ -87,7 +87,7 @@ For most use cases, you might want to integrate `sveltia2dts` by adding this in 
 
   "scripts": {
     // …
-    "check": "sveltia2dts ./cms/static/config.yml ./src/generated.d.ts",
+    "prepare": "sveltia2dts ./cms/static/config.yml ./src/generated.d.ts",
     // …
   }
 
@@ -97,7 +97,7 @@ For most use cases, you might want to integrate `sveltia2dts` by adding this in 
 
 ### For SvelteKit
 
-The `"check"` script is already being used in SvelteKit. So, you modify `package.json` this way:
+The `"prepare"` script is already being used in SvelteKit. So, you modify `package.json` this way:
 
 ```javascript
 {
@@ -105,7 +105,7 @@ The `"check"` script is already being used in SvelteKit. So, you modify `package
 
   "scripts": {
     // …
-    "check": "sveltia2dts ./cms/static/config.yml ./src/generated.d.ts && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "prepare": "sveltia2dts ./cms/static/config.yml ./src/generated.d.ts; svelte-kit sync || echo ''",
     // …
   }
 
