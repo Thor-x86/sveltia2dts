@@ -149,6 +149,28 @@ export class Sveltia2DTS {
 	): void {
 		if ((collection as CollectionDivider).divider) return;
 
+		const localI18nConfig = (collection as FileCollection).i18n;
+		if (i18nConfig && localI18nConfig === undefined)
+			throw new Error(`Missing \`i18n\` in "${collection.name}" collection`);
+		if (localI18nConfig && !i18nConfig)
+			throw new Error(
+				`Collection "${collection.name}" has \`i18n\` but missing global i18n configuration`
+			);
+
+		if (typeof localI18nConfig === 'object') {
+			i18nConfig = { ...i18nConfig, ...localI18nConfig };
+
+			if (localI18nConfig.default_locale) {
+				defaultLocale = localI18nConfig.default_locale;
+
+				if (Array.isArray(i18nConfig.locales) && !Array.isArray(localI18nConfig.locales))
+					mirrorToLocales = i18nConfig.locales.filter((each) => each !== defaultLocale);
+			}
+
+			if (Array.isArray(localI18nConfig.locales))
+				mirrorToLocales = localI18nConfig.locales.filter((each) => each !== defaultLocale);
+		}
+
 		if (i18nConfig?.structure && (!defaultLocale || !mirrorToLocales))
 			throw new Error(
 				'i18n.locales is required if i18n.structure enabled because Typescript module path can only support at most one asterisk'
@@ -175,10 +197,18 @@ export class Sveltia2DTS {
 				if (!pathPrefix.startsWith('/') && !pathPrefix.startsWith('./'))
 					pathPrefix = './' + pathPrefix;
 
-				const hasCustomLocale = entryCollection.folder.toLowerCase().includes('{{locale}}');
+				const hasI18n = Boolean(i18nConfig) && localI18nConfig !== false;
+				const hasCustomLocale = entryCollection.folder.includes('{{locale}}');
+
+				if (hasCustomLocale && !hasI18n)
+					throw new Error(
+						`Collection "${entryCollection.folder}" has "{{locale}}" but i18n disabled`
+					);
 
 				const shouldPrependLocale =
-					i18nConfig?.structure === 'multiple_root_folders' && !hasCustomLocale;
+					hasI18n &&
+					i18nConfig?.structure === 'multiple_root_folders' &&
+					!hasCustomLocale;
 
 				let importPrefix = this.options?.contentImportPrefix ?? '$content';
 				if (shouldPrependLocale) importPrefix += '/{{locale}}';
@@ -192,7 +222,7 @@ export class Sveltia2DTS {
 				if (!collectionPath.endsWith('/')) collectionPath += '/';
 
 				const shouldAppendLocale =
-					i18nConfig?.structure === 'multiple_folders' && !hasCustomLocale;
+					hasI18n && i18nConfig?.structure === 'multiple_folders' && !hasCustomLocale;
 
 				if (shouldAppendLocale) collectionPath += '{{locale}}/';
 				collectionPath += '{{slug}}';
@@ -326,19 +356,25 @@ export class Sveltia2DTS {
 		if (!collectionPath.startsWith('/') && !collectionPath.startsWith('./'))
 			collectionPath = './' + collectionPath;
 
-		const noCustomLocale = !collectionPath.includes('{{locale}}');
+		const hasI18n = Boolean(i18nConfig) && collectionFile.i18n !== false;
+		const hasCustomLocale = collectionPath.includes('{{locale}}');
+
+		if (hasCustomLocale && !hasI18n)
+			throw new Error(
+				`Collection "${collectionFile.file}" has "{{locale}}" but i18n disabled`
+			);
 
 		let importPrefix = this.options?.contentImportPrefix ?? '$content';
-		if (i18nConfig?.structure === 'multiple_root_folders' && noCustomLocale)
+		if (hasI18n && i18nConfig?.structure === 'multiple_root_folders' && !hasCustomLocale)
 			importPrefix += '/{{locale}}';
 
-		if (i18nConfig?.structure === 'multiple_folders' && noCustomLocale) {
+		if (hasI18n && i18nConfig?.structure === 'multiple_folders' && !hasCustomLocale) {
 			const segments = collectionPath.split('/');
 			segments.splice(segments.length - 1, 0, '{{locale}}');
 			collectionPath = segments.join('/');
 		}
 
-		if (i18nConfig?.structure === 'multiple_files' && noCustomLocale) {
+		if (hasI18n && i18nConfig?.structure === 'multiple_files' && !hasCustomLocale) {
 			const pathSegments = collectionPath.split('/');
 			const lastIndex = pathSegments.length - 1;
 			const fileToken = pathSegments[lastIndex].split('.');
@@ -398,6 +434,7 @@ export class Sveltia2DTS {
 		const shouldMirrorToLocales =
 			defaultLocale &&
 			mirrorToLocales &&
+			collectionFile.i18n !== false &&
 			collectionPath.includes('{{locale}}') &&
 			collectionPath.includes('{{slug}}');
 
@@ -409,7 +446,9 @@ export class Sveltia2DTS {
 		}
 
 		const shouldMirrorToWildcard =
-			!shouldMirrorToLocales && i18nConfig?.omit_default_locale_from_file_path;
+			!shouldMirrorToLocales &&
+			collectionFile.i18n !== false &&
+			i18nConfig?.omit_default_locale_from_file_path;
 
 		if (shouldMirrorToWildcard) {
 			const mirrorModulePath = baseModulePath.replaceAll('{{locale}}', '*');
@@ -457,9 +496,11 @@ export class Sveltia2DTS {
 			rootType = inferType(rootField, hasTranslation);
 		}
 
-		if (i18nConfig?.structure === 'single_file') rootType = `Record<string, ${rootType}>`;
-		if (i18nConfig?.structure === 'single_file_default_root')
-			rootType += ` & Record<string, ${rootType}>`;
+		if (collection.i18n !== false) {
+			if (i18nConfig?.structure === 'single_file') rootType = `Record<string, ${rootType}>`;
+			if (i18nConfig?.structure === 'single_file_default_root')
+				rootType += ` & Record<string, ${rootType}>`;
+		}
 
 		let leadingTrivia: string | undefined;
 		if (collection.label) leadingTrivia = toSingleLineComment(collection.label) + '\n';
@@ -540,9 +581,12 @@ export class Sveltia2DTS {
 			frontmatter = inferType(rootField, hasTranslation);
 		}
 
-		if (i18nConfig?.structure === 'single_file') frontmatter = `Record<string, ${frontmatter}>`;
-		if (i18nConfig?.structure === 'single_file_default_root')
-			frontmatter += ` & Record<string, ${frontmatter}>`;
+		if (collection.i18n !== false) {
+			if (i18nConfig?.structure === 'single_file')
+				frontmatter = `Record<string, ${frontmatter}>`;
+			if (i18nConfig?.structure === 'single_file_default_root')
+				frontmatter += ` & Record<string, ${frontmatter}>`;
+		}
 
 		let leadingTrivia: string | undefined;
 		if (collection.label) leadingTrivia = toSingleLineComment(collection.label) + '\n';

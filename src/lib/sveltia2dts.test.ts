@@ -215,30 +215,42 @@ const simpleConfig = {
 			name: 'singleton_yml',
 			label: 'YAML Singleton',
 			file: './content/subdirectory/singleton_yml.yml',
+			i18n: true,
 			fields: simpleFields
 		},
 		{
 			name: 'singleton_toml',
 			label: 'TOML Singleton',
 			file: './content/subdirectory/singleton_toml.toml',
+			i18n: true,
 			fields: simpleFields
 		},
 		{
 			name: 'singleton_slug',
 			label: 'Singleton with Slug',
 			file: './content/singleton_{{slug}}.yaml',
+			i18n: true,
 			fields: simpleFields
 		},
 		{
 			name: 'singleton_markdown',
 			file: './content/subdirectory/singleton_markdown.md',
+			i18n: true,
 			fields: [...simpleFields, { name: 'body', widget: 'markdown' }]
 		},
 		{
 			name: 'singleton_markdown_slug',
 			label: 'Markdown Singleton with Slug',
 			file: './content/subdirectory/singleton_markdown_{{slug}}.md',
+			i18n: true,
 			fields: [...simpleFields, { name: 'body', widget: 'markdown' }]
+		},
+		{
+			name: 'singleton_untranslatable',
+			label: 'Untranslatable Singleton',
+			file: './content/subdirectory/singleton_untranslatable.yml',
+			i18n: false,
+			fields: simpleFields
 		}
 	],
 	collections: [
@@ -246,40 +258,54 @@ const simpleConfig = {
 			name: 'directory',
 			label: 'Example Directory',
 			folder: './content/subdirectory/directory',
+			i18n: true,
+			fields: simpleFields
+		},
+		{
+			name: 'directory_untranslatable',
+			label: 'Untranslatable Directory',
+			folder: './content/subdirectory/directory_untranslatable',
+			i18n: false,
 			fields: simpleFields
 		},
 		{
 			name: 'group_1',
 			label: 'Group Example',
+			i18n: true,
 			files: [
 				{
 					name: 'file_yaml',
 					label: 'YAML File',
 					file: './content/subdirectory/file_yaml.yaml',
+					i18n: true,
 					fields: simpleFields
 				},
 				{
 					name: 'file_toml',
 					label: 'TOML File',
 					file: './content/subdirectory/file_toml.toml',
+					i18n: true,
 					fields: simpleFields
 				},
 				{
 					name: 'file_slug',
 					label: 'Slug File',
 					file: './content/subdirectory/file_slug_{{slug}}.yml',
+					i18n: true,
 					fields: simpleFields
 				},
 				{
 					name: 'file_markdown',
 					label: 'Markdown File',
 					file: './content/subdirectory/file_markdown.md',
+					i18n: true,
 					fields: [...simpleFields, { name: 'body', widget: 'markdown' }]
 				},
 				{
 					name: 'file_markdown_slug',
 					label: 'Markdown File with Slug',
 					file: './content/subdirectory/file_markdown_{{slug}}.md',
+					i18n: true,
 					fields: [...simpleFields, { name: 'body', widget: 'markdown' }]
 				}
 			]
@@ -1495,6 +1521,18 @@ declare module "$content/subdirectory/singleton_markdown_*.md" {
 	export const html: string;
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: Record<string, {
@@ -1534,6 +1572,48 @@ declare module "$content/subdirectory/directory/*.md" {
 			"hidden_member": unknown;
 			/** Custom Member */ "custom_member": unknown;
 		}>;
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
 	export const html: string;
 }
 
@@ -1667,6 +1747,18 @@ declare module "$content/subdirectory/singleton_markdown_*.md" {
 		}>;
 	export const html: string;
 }
+
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
 `);
 });
 
@@ -1719,6 +1811,48 @@ declare module "$content/subdirectory/directory/*.md" {
 			"hidden_member": unknown;
 			/** Custom Member */ "custom_member": unknown;
 		}>;
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
 	export const html: string;
 }
 
@@ -1882,6 +2016,18 @@ declare module "$content/subdirectory/singleton_markdown_*.md" {
 	export const html: string;
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -1933,6 +2079,48 @@ declare module "$content/subdirectory/directory/*.md" {
 			"hidden_member": unknown;
 			/** Custom Member */ "custom_member": unknown;
 		}>;
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
 	export const html: string;
 }
 
@@ -2118,6 +2306,18 @@ declare module "$content/subdirectory/singleton_markdown_*.id.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.en.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -2150,6 +2350,48 @@ declare module "$content/subdirectory/directory/*.toml" {
 
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
 	export const attributes: {
 			/** Boolean Member */ "boolean_member": boolean;
 			/** Number Member */ "number_member": number;
@@ -2335,6 +2577,18 @@ declare module "$content/subdirectory/singleton_markdown_*.id.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.jp.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -2367,6 +2621,48 @@ declare module "$content/subdirectory/directory/*.toml" {
 
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
 	export const attributes: {
 			/** Boolean Member */ "boolean_member": boolean;
 			/** Number Member */ "number_member": number;
@@ -2568,6 +2864,18 @@ declare module "$content/subdirectory/singleton_markdown_*.id.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -2600,6 +2908,48 @@ declare module "$content/subdirectory/directory/*.toml" {
 
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
 	export const attributes: {
 			/** Boolean Member */ "boolean_member": boolean;
 			/** Number Member */ "number_member": number;
@@ -2819,6 +3169,18 @@ declare module "$content/subdirectory/singleton_markdown_*.id.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -2851,6 +3213,48 @@ declare module "$content/subdirectory/directory/*.toml" {
 
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
 	export const attributes: {
 			/** Boolean Member */ "boolean_member": boolean;
 			/** Number Member */ "number_member": number;
@@ -3052,6 +3456,18 @@ declare module "$content/subdirectory/id/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/en/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/en/*.yaml" {
 	const attributes: {
@@ -3150,6 +3566,48 @@ declare module "$content/subdirectory/directory/id/*.toml" {
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/id/*.md" {
 	export * from "$content/subdirectory/directory/en/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -3327,6 +3785,18 @@ declare module "$content/subdirectory/id/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/jp/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/jp/*.yaml" {
 	const attributes: {
@@ -3425,6 +3895,48 @@ declare module "$content/subdirectory/directory/id/*.toml" {
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/id/*.md" {
 	export * from "$content/subdirectory/directory/jp/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -3618,6 +4130,18 @@ declare module "$content/subdirectory/id/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -3716,6 +4240,48 @@ declare module "$content/subdirectory/directory/id/*.toml" {
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/id/*.md" {
 	export * from "$content/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -3927,6 +4493,18 @@ declare module "$content/subdirectory/id/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -4025,6 +4603,48 @@ declare module "$content/subdirectory/directory/id/*.toml" {
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/id/*.md" {
 	export * from "$content/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -4218,6 +4838,18 @@ declare module "$content/id/subdirectory/singleton_markdown_*.md" {
 	export * from "$content/en/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/en/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -4316,6 +4948,48 @@ declare module "$content/id/subdirectory/directory/*.toml" {
 /** Example Directory */ 
 declare module "$content/id/subdirectory/directory/*.md" {
 	export * from "$content/en/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -4493,6 +5167,18 @@ declare module "$content/id/subdirectory/singleton_markdown_*.md" {
 	export * from "$content/jp/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/jp/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -4591,6 +5277,48 @@ declare module "$content/id/subdirectory/directory/*.toml" {
 /** Example Directory */ 
 declare module "$content/id/subdirectory/directory/*.md" {
 	export * from "$content/jp/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -4784,6 +5512,18 @@ declare module "$content/id/subdirectory/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -4882,6 +5622,48 @@ declare module "$content/id/subdirectory/directory/*.toml" {
 /** Example Directory */ 
 declare module "$content/id/subdirectory/directory/*.md" {
 	export * from "$content/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -5093,6 +5875,18 @@ declare module "$content/id/subdirectory/singleton_markdown_*.md" {
 	export * from "$content/subdirectory/singleton_markdown_*.md";
 }
 
+/** Untranslatable Singleton */ 
+declare module "$content/subdirectory/singleton_untranslatable.yml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
 /** Example Directory */ 
 declare module "$content/subdirectory/directory/*.yaml" {
 	const attributes: {
@@ -5191,6 +5985,48 @@ declare module "$content/id/subdirectory/directory/*.toml" {
 /** Example Directory */ 
 declare module "$content/id/subdirectory/directory/*.md" {
 	export * from "$content/subdirectory/directory/*.md";
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.yml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.json" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.toml" {
+	import attributes from "$content/subdirectory/directory_untranslatable/*.yaml";
+	export default attributes;
+}
+
+/** Untranslatable Directory */ 
+declare module "$content/subdirectory/directory_untranslatable/*.md" {
+	export const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export const html: string;
 }
 
 /** YAML File */ 
@@ -5472,6 +6308,148 @@ declare module "$content/subdirectory/file_markdown_*.md" {
 `);
 });
 
+test('Override i18n default locale', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts', { contentPathPrefix: './content' });
+	instance.readSveltiaConfig({
+		i18n: {
+			structure: 'multiple_files',
+			default_locale: 'jp',
+			locales: ['en', 'jp', 'id']
+		},
+		singletons: [
+			{
+				...simpleConfig.singletons[2],
+				i18n: {
+					default_locale: 'id'
+				}
+			}
+		]
+	});
+	expect(instance.dtsFile.getFullText()).toBe(`/** Singleton with Slug */ 
+declare module "$content/singleton_*.id.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.en.yaml" {
+	import attributes from "$content/singleton_*.id.yaml";
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.jp.yaml" {
+	import attributes from "$content/singleton_*.id.yaml";
+	export default attributes;
+}
+`);
+});
+
+test('Override i18n locales', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts', { contentPathPrefix: './content' });
+	instance.readSveltiaConfig({
+		i18n: {
+			structure: 'multiple_files',
+			default_locale: 'jp',
+			locales: ['en', 'jp', 'id']
+		},
+		singletons: [
+			{
+				...simpleConfig.singletons[2],
+				i18n: {
+					locales: ['en', 'jp', 'my', 'ar']
+				}
+			}
+		]
+	});
+	expect(instance.dtsFile.getFullText()).toBe(`/** Singleton with Slug */ 
+declare module "$content/singleton_*.jp.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.en.yaml" {
+	import attributes from "$content/singleton_*.jp.yaml";
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.my.yaml" {
+	import attributes from "$content/singleton_*.jp.yaml";
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.ar.yaml" {
+	import attributes from "$content/singleton_*.jp.yaml";
+	export default attributes;
+}
+`);
+});
+
+test('Override i18n default locale and locales', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts', { contentPathPrefix: './content' });
+	instance.readSveltiaConfig({
+		i18n: {
+			structure: 'multiple_files',
+			default_locale: 'jp',
+			locales: ['en', 'jp', 'id']
+		},
+		singletons: [
+			{
+				...simpleConfig.singletons[2],
+				i18n: {
+					default_locale: 'my',
+					locales: ['en', 'jp', 'my', 'ar']
+				}
+			}
+		]
+	});
+	expect(instance.dtsFile.getFullText()).toBe(`/** Singleton with Slug */ 
+declare module "$content/singleton_*.my.yaml" {
+	const attributes: {
+			/** Boolean Member */ "boolean_member": boolean;
+			/** Number Member */ "number_member": number;
+			/** String Member */ "string_member": string;
+			"hidden_member": unknown;
+			/** Custom Member */ "custom_member": unknown;
+		};
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.en.yaml" {
+	import attributes from "$content/singleton_*.my.yaml";
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.jp.yaml" {
+	import attributes from "$content/singleton_*.my.yaml";
+	export default attributes;
+}
+
+/** Singleton with Slug */ 
+declare module "$content/singleton_*.ar.yaml" {
+	import attributes from "$content/singleton_*.my.yaml";
+	export default attributes;
+}
+`);
+});
+
 test('Save', async () => {
 	const instance = new Sveltia2DTS('/tmp/testing.d.ts', {}, { useInMemoryFileSystem: true });
 	instance.readSveltiaConfig(commonConfig);
@@ -5538,7 +6516,8 @@ test('Error on missing file path in a collection', () => {
 				singletons: [
 					// @ts-expect-error for testing
 					{
-						name: 'broken_singleton'
+						name: 'broken_singleton',
+						i18n: true
 					}
 				]
 			}),
@@ -5555,7 +6534,8 @@ test('Error on missing file path in a collection', () => {
 				collections: [
 					// @ts-expect-error for testing
 					{
-						name: 'broken_collection'
+						name: 'broken_collection',
+						i18n: true
 					}
 				]
 			}),
@@ -5576,6 +6556,7 @@ test('Error on conflicting folder vs file vs files', () => {
 				singletons: [
 					{
 						name: 'broken_singleton',
+						i18n: true,
 						// @ts-expect-error for testing
 						folder: './content',
 						file: './content/invalid.yaml',
@@ -5596,6 +6577,7 @@ test('Error on conflicting folder vs file vs files', () => {
 				collections: [
 					{
 						name: 'broken_collection',
+						i18n: true,
 						folder: './content',
 						file: './content/invalid.yaml',
 						files: []
@@ -5604,6 +6586,126 @@ test('Error on conflicting folder vs file vs files', () => {
 			}),
 		'In collections'
 	).toThrow('`folder`, `file`, and `files` are mutually exclusive in collections');
+});
+
+test('Error on missing i18n on collections', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				i18n: {
+					structure: 'single_file',
+					locales: ['en', 'jp', 'id']
+				},
+				singletons: [
+					{
+						name: 'broken_singleton',
+						file: './content/invalid.yaml',
+						fields: []
+					}
+				]
+			}),
+		'In singletons'
+	).toThrow('Missing `i18n` in "broken_singleton" collection');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				i18n: {
+					structure: 'single_file',
+					locales: ['en', 'jp', 'id']
+				},
+				collections: [
+					{
+						name: 'broken_collection',
+						file: './content/invalid.yaml',
+						fields: []
+					}
+				]
+			}),
+		'In collections'
+	).toThrow('Missing `i18n` in "broken_collection" collection');
+});
+
+test('Error on missing global i18n configuration', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				singletons: [
+					{
+						name: 'invalid_singleton',
+						file: './content/invalid.yaml',
+						i18n: true,
+						fields: []
+					}
+				]
+			}),
+		'In singletons'
+	).toThrow('Collection "invalid_singleton" has `i18n` but missing global i18n configuration');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				collections: [
+					{
+						name: 'invalid_collection',
+						file: './content/invalid.yaml',
+						i18n: true,
+						fields: []
+					}
+				]
+			}),
+		'In collections'
+	).toThrow('Collection "invalid_collection" has `i18n` but missing global i18n configuration');
+});
+
+test('Error on custom locale while no i18n configured', () => {
+	const instance = new Sveltia2DTS('/tmp/testing.d.ts');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				singletons: [
+					{
+						name: 'invalid_singleton',
+						file: './content/invalid.{{locale}}.yaml',
+						fields: []
+					}
+				]
+			}),
+		'In singletons'
+	).toThrow('Collection "./content/invalid.{{locale}}.yaml" has "{{locale}}" but i18n disabled');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				collections: [
+					{
+						name: 'invalid_directory',
+						folder: './content/invalid/{{locale}}',
+						fields: []
+					}
+				]
+			}),
+		'In singletons'
+	).toThrow('Collection "./content/invalid/{{locale}}" has "{{locale}}" but i18n disabled');
+
+	expect(
+		() =>
+			instance.readSveltiaConfig({
+				collections: [
+					{
+						name: 'invalid_collection',
+						file: './content/invalid.{{locale}}.yaml',
+						fields: []
+					}
+				]
+			}),
+		'In collections'
+	).toThrow('Collection "./content/invalid.{{locale}}.yaml" has "{{locale}}" but i18n disabled');
 });
 
 test('Error on collection folder with slug', () => {
