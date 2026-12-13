@@ -5,8 +5,8 @@ export default defineConfig({
 		coverage: {
 			provider: 'v8',
 			reporter: ['text', 'lcov'],
-			include: ['src/**/*.{ts,tsx}'],
-			exclude: ['src/**/*.d.ts', 'src/**/*.test.{ts,tsx}']
+			include: ['src/lib/**/*.{ts,tsx}'],
+			exclude: ['src/lib/**/*.d.ts', 'src/lib/**/*.test.{ts,tsx}']
 		},
 		reporters: ['default', 'junit'],
 		outputFile: './coverage/test-report.junit.xml'
