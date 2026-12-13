@@ -476,7 +476,7 @@ export class Sveltia2DTS {
 		if (!moduleName) throw new Error('Module name is undefined');
 
 		const fields = collection.fields;
-		const hasTranslation = !!i18nConfig?.locales;
+		const hasTranslation = Boolean(i18nConfig?.locales) && Boolean(collection.i18n !== false);
 
 		let hasRootType = fields.length === 1 && !!(fields[0] as ListFieldWithSubFields).root;
 		if (isToml) {
@@ -548,7 +548,7 @@ export class Sveltia2DTS {
 		if (!moduleName) throw new Error('Module name is undefined');
 
 		const fields = [...collection.fields];
-		const hasTranslation = !!i18nConfig?.locales;
+		const hasTranslation = Boolean(i18nConfig?.locales) && Boolean(collection.i18n !== false);
 
 		if (!collection.body_field?.inline) {
 			const bodyKey = collection.body_field?.key ?? 'body';
