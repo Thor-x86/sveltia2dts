@@ -44,7 +44,7 @@ jobs:
           cache: 'pnpm'
       - run: pnpm ci
       - run: pnpm run test
-      - run: pnpm run test:coverage --reporter=junit --outputFile=coverage/test-report.junit.xml
+      - run: pnpm run test:coverage
       - uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
