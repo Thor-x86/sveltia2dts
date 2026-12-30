@@ -1170,8 +1170,8 @@ packages:
     engines: {node: '>=16'}
     hasBin: true
 
-  tar@8.1.7:
-    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   terra-draw@1.40.0:
@@ -2122,7 +2122,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 8.1.7
+      tar: 8.2.3
       tinyglobby: 0.2.17
       undici: 8.14.1
       which: 7.0.0
@@ -2282,7 +2282,7 @@ snapshots:
       picocolors: 1.1.1
       sax: 1.6.1
 
-  tar@8.1.7: {}
+  tar@8.2.3: {}
 
   terra-draw@1.40.0: {}
 
